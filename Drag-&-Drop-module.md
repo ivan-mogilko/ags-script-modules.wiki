@@ -20,10 +20,15 @@ Just to demonstrate the use of these modules, here's the quick example:
 2. Go to the room editor, and add "After Fade-in" event handler. In script put following code:
 ```
     function room_AfterFadeIn() {
+        // configure base DragDrop module
         DragDrop.Enabled = true;
-        DragDropCommon.ModeEnabled[eDragDropCharacter] = true;
-        DragDropCommon.ModeEnabled[eDragDropRoomObject] = true;
-        DragDropCommon.DragMove = eDDCmnMoveSelf;
+        DragDrop.DefaultHookMouseButton = eMouseLeft; // use left mouse button to drag
+        DragDrop.AutoTrackHookKey = true; // track the mouse button automatically
+        DragDrop.DefaultUnhookAction = eDDUnhookDrop; // keep at the final position when dropped
+        // now configure DragDropCommon to let drag real objects
+        DragDropCommon.ModeEnabled[eDragDropCharacter] = true; // drag characters
+        DragDropCommon.ModeEnabled[eDragDropRoomObject] = true; // drag room objects
+        DragDropCommon.DragMove = eDDCmnMoveGhostOverlay; // drag using sprite's copy on overlay
     }
 ```
 
