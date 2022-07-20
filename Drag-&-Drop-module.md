@@ -23,8 +23,7 @@ Just to demonstrate the use of these modules, here's the quick example:
         // configure base DragDrop module
         DragDrop.Enabled = true;
         DragDrop.DefaultHookMouseButton = eMouseLeft; // use left mouse button to drag
-        DragDrop.AutoTrackHookKey = true; // track the mouse button automatically
-        DragDrop.DefaultUnhookAction = eDDUnhookDrop; // keep at the final position when dropped
+        DragDrop.DragMinDistance = 3; // drag after mouse moved at least 3 pixels away
         // now configure DragDropCommon to let drag real objects
         DragDropCommon.ModeEnabled[eDragDropCharacter] = true; // drag characters
         DragDropCommon.ModeEnabled[eDragDropRoomObject] = true; // drag room objects
