@@ -3,6 +3,7 @@
 What is the difference between these two?
 
 **DragDrop** module implements an *abstract* drag-and-drop functionality. This means that the module does not drag any actual game object on its own, but rather calculates the dragging and dropping action, and tells you *what and how happens*, so that *you* could script the actual object movement. You might say, this module provides *an idea* of dragging, rather than dragging itself :).
+
 The upside of such approach is that you may script dragging of anything, both standard AGS objects and your own custom things, even non-ordinary pseudo-objects. For example, you may use this module to script dragging a line from point A to B, or draw a rectangle by dragging one of it's corners.
 The downside is that you have to be ready to do some extra work, and understand scripting well.
 
