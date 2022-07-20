@@ -333,8 +333,10 @@ gets/sets minimal time (in milliseconds) the hook key should be pressed down bef
 `static DragDropUnhookAction DragDrop.DefaultUnhookAction`<br>
 gets/sets the default action that should be performed when the hook key is released. These actions are described by a `enum DragDropUnhookAction`:
 
-* eDDUnhookDrop - drop the dragged object at the last cursor position;
-* eDDUnhookRevert - evert the dragged object to its initial position;
+Action | Description
+--- | ---
+eDDUnhookDrop | Drop the dragged object at the last cursor position.
+eDDUnhookRevert | Revert the dragged object to its original position.
 
 this action may be overriden by calling Drop() or Revert().
   
