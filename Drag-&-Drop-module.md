@@ -161,7 +161,7 @@ when DragDrop is in "Hooking object" state, this will try to hook up any suitabl
 
 ### What is next?
 
-In a most trivial case all you need to do is to configure DragDropCommon's options and enable wanted modes. After that the player will be able to move objects around freely in your game. You may enable and disable the dragging and change modes when the player enters and leaves the room, or any time really. (See the [Quick Example](#Quick example) again.)
+In a most trivial case all you need to do is to configure DragDropCommon's options and enable wanted modes. After that the player will be able to move objects around freely in your game. You may enable and disable the dragging and change modes when the player enters and leaves the room, or any time really. (See the [Quick Example](Drag-&-Drop-module#quick-example) again.)
 
 However, usually it's not enough. You might want to know which objects are dragged and where are they dropped, and for that simply tracking object's location may not be enough; you might also want to detect some events.
 
@@ -198,7 +198,7 @@ For example:
 
 Now let's discuss automation and manual override.
 
-Previously we mentioned the [steps that a drag-n-drop process takes](#Basic terms). These steps may be advanced automatically or manually. Automatic execution requires certain parameters to be set for DragDrop, while manual actions require you to call certain functions. Following table allows a quick glance on which properties and functions relate to which steps:
+Previously we mentioned the [steps that a drag-n-drop process takes](Drag-&-Drop-module#basic-terms). These steps may be advanced automatically or manually. Automatic execution requires certain parameters to be set for DragDrop, while manual actions require you to call certain functions. Following table allows a quick glance on which properties and functions relate to which steps:
 
 * Event - is a signal property that tells when DragDrop *enters* this step.
 * Automation - is a list of options that configure DragDrop's automatic behavior during this step.
