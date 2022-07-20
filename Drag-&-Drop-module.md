@@ -17,20 +17,22 @@ Just to demonstrate the use of these modules, here's the quick example:
 
 1. Add both DragDrop and DragDropCommon modules to your game. DragDrop should be higher in the module list, or your game won't compile.
 2. Go to the room editor, and add "After Fade-in" event handler. In script put following code:
-
+```
     function room_AfterFadeIn() {
         DragDrop.Enabled = true;
         DragDropCommon.ModeEnabled[eDragDropCharacter] = true;
         DragDropCommon.ModeEnabled[eDragDropRoomObject] = true;
         DragDropCommon.DragMove = eDDCmnMoveSelf;
     }
+```
 
 3. Just in case, add following code to the "Leaves room" event:
-
+```
     function room_Leave() {
         DragDropCommon.DisableAllModes();
         DragDrop.Enabled = false;
     }
+```
 
 4. That's it! Now you can drag and drop characters and objects with your mouse in that room.
 
