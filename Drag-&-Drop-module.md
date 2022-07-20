@@ -77,7 +77,7 @@ This is how you configure the module up.
 
 `static bool DragDrop.Enabled`<br>
 this attribute belongs to DragDrop module, but DragDropCommon won't work without it, so it has to be set too.
-`DragDrop.Enabled = true;` turns everything on, and `DragDrop.Enabled = false;` disables everything. You may switch it anytime. Disabling this in the middle of the dragging action will reset everything at the following game update.
+`DragDrop.Enabled = true;` turns everything on, and `DragDrop.Enabled = false;` disables everything. You may switch it anytime. Disabling this in the middle of the dragging action will reset it at the following game update.
 
 `static bool DragDropCommon.ModeEnabled[]`<br>
 this indexed (array) attribute is used to get or set which types of game objects are enabled for auto-dragging. These modes are described by a `enum DragDropCommonMode`:
@@ -318,7 +318,7 @@ Above was the introduction to the DragDrop automation and manual control. Below 
 This is how you configure the module up.
 
 `static bool DragDrop.Enabled`<br>
-enables or disables DragDrop work, without cancelling any other settings. Disabling this in the middle of the dragging action will reset everything at the following game update.
+enables or disables DragDrop work, without cancelling any other settings. Disabling this in the middle of the dragging action will reset it at the following game update.
 
 `static eKeyCode DragDrop.DefaultHookKey`<br>
 gets/sets default hook key, that is a key which must be pressed to drag an object, and released to drop it. Set `DragDrop.DefaultHookKey = 0;` if you don't want to use a strictly defined key, but in that case you will have to call `DragDrop.HookKeyDown` yourself.
