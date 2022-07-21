@@ -7,7 +7,7 @@ What is the difference between these two?
 The upside of such approach is that you may script dragging of anything, both standard AGS objects and your own custom things, even non-ordinary pseudo-objects. For example, you may use this module to script dragging a line from point A to B, or draw a rectangle by dragging one of it's corners.
 The downside is that you have to be ready to do some extra work, and understand scripting well.
 
-When you need to just make normal ordinary game objects dragged around in your game, this is what **DragDropCommon** module is for. **DragDropCommon** supports drag-and-drop for Characters, Room Objects, GUIs and GUI controls, and inventory items, right out of the box, only with a minimal setup.
+When you need to just make normal ordinary game objects dragged around in your game, this is what **DragDropCommon** module is for. **DragDropCommon** supports drag-and-drop for Characters, Room Objects, GUIs and GUI controls, and Inventory Items, right out of the box, only with a minimal setup.
 
 **NOTE:** DragDropCommon module actually depends on DragDrop module, so you will have to add both to your game if you want to use DragDropCommon.
 
@@ -67,117 +67,12 @@ Dropping | If the hook key was released while dragging the object, we're checkin
 After dropped | This is one extra game tick before returning to Idle mode, at this point we know the result of the drop (drop or revert).
 
 
-## Using DragDropCommon
-
-**DragDropCommon** module is meant for dragging the built-in AGS object types, such as Characters, Room Objects, GUIs and GUI controls, and Inventory Items. It is pretty simple to setup and use. Internally this module uses DragDrop module, so you'll have to install one into your game as well. (Please, remember that DragDrop module has to be positioned above DragDropCommon in the list of scripts, otherwise your game won't compile properly.)
-
-### Setting up
-
-This is how you configure the module up.
-
-`static bool DragDrop.Enabled`<br>
-this attribute belongs to DragDrop module, but DragDropCommon won't work without it, so it has to be set too.
-`DragDrop.Enabled = true;` turns everything on, and `DragDrop.Enabled = false;` disables everything. You may switch it anytime. Disabling this in the middle of the dragging action will reset it at the following game update.
-
-`static bool DragDropCommon.ModeEnabled[]`<br>
-this indexed (array) attribute is used to get or set which types of game objects are enabled for auto-dragging. These modes are described by a `enum DragDropCommonMode`:
-
-* eDragDropCharacter
-* eDragDropGUI
-* eDragDropGUIControl
-* eDragDropRoomObject
-* eDragDropInvItem
-
-For example: `DragDropCommon.ModeEnabled[eDragDropCharacter] = true;` enables automatic hookup and dragging of Characters. You may enable multiple modes at once.
-If you don't enable any, there's still a way to hook up an object manually using one of the "TryHook..." functions (see below).
-
-`static void DragDropCommon.DisableAllModes()`<br>
-disables everything at once. This is simply a convenience function.
-
-`static bool DragDropCommon.PixelPerfect`<br>
-gets/sets whether click on AGS object should be tested using pixel-perfect detection; otherwise uses a simple bounding rectangle test. **NOTE:** currently only works for Characters and Room Objects.
-
-`static bool DragDropCommon.TestClickable`<br>
-gets/sets whether only *clickable* objects should be dragged.
-
-`static DragDropCommonMove DragDropCommon.DragMove`<br>
-gets/sets the *dragging representation* mode. These modes are described by a `enum DragDropCommonMove`:
-
-Mode | Description
---- | ---
-eDDCmnMoveSelf | Drag actual object itself (position updates real-time); **NOTE:** cannot be used with inventory items.
-eDDCmnMoveGhostOverlay | Create and drag overlay with object's image, while object stays in place until drag ends; **NOTE:** currently only works for Characters and Room Objects.
-eDDCmnMoveGhostGUI | Drag GUI with object's image, you must provide the GUI yourself; **NOTE:** this is currently the only way to drag inventory items.
-
-`static GUI* DragDropCommon.GhostGUI`<br>
-gets/sets the GUI for eDDCmnMoveGhostGUI mode. You *must* set this if you're using eDDCmnMoveGhostGUI mode, otherwise the module will crash with "null pointer" error.
-
-`static bool DragDropCommon.GhostAlpha`<br>
-gets/sets whether the "ghost" representation should keep sprite's alpha channel (default = `true`).
-
-`static int DragDropCommon.GhostTransparency`<br>
-gets/sets the transparency of a "ghost overlay" or "ghost GUI" representation (default = 33).
-
-### State control
-
-Following attributes and functions tell and control the dragging state:
-
-`static readonly Character* DragDropCommon._Character`<br>
-returns the currently hooked Character, or null if none is hooked.
-
-`static readonly GUI* DragDropCommon._GUI`<br>
-returns the currently hooked GUI, or null if none is hooked.
-
-`static readonly GUIControl* DragDropCommon._GUIControl`<br>
-returns the currently hooked GUI control, or null if none is hooked.
-
-`static readonly Object* DragDropCommon._RoomObject`<br>
-returns the currently hooked Room Object, or null if none is hooked.
-
-`static readonly InventoryItem* DragDropCommon._InvItem`<br>
-returns the currently hooked Inventory Item, or null if none is hooked.
-
-`static readonly int DragDropCommon.ObjectWidth`<br>
-returns the hooked object's width, or the width of its representation.
-
-`static readonly int DragDropCommon.ObjectHeight`<br>
-returns the hooked object's height, or the width of its representation.
-
-`static readonly int DragDropCommon.UsedGhostGraphic`<br>
-returns the dragged object's representation graphic, if one of the "ghost" modes are used.
-
-`static bool DragDropCommon.TryHookCharacter()`<br>
-when DragDrop is in "Hooking object" state, this will try to hook up a Character under the mouse cursor.
-
-`static bool DragDropCommon.TryHookGUI()`<br>
-when DragDrop is in "Hooking object" state, this will try to hook up a GUI under the mouse cursor.
-
-`static bool DragDropCommon.TryHookGUIControl()`<br>
-when DragDrop is in "Hooking object" state, this will try to hook up a GUI control under the mouse cursor.
-
-`static bool DragDropCommon.TryHookRoomObject()`<br>
-when DragDrop is in "Hooking object" state, this will try to hook up a Room Object under the mouse cursor.
-
-`static bool DragDropCommon.TryHookInventoryItem()`<br>
-when DragDrop is in "Hooking object" state, this will try to hook up a Inventory Item under the mouse cursor.
-
-`static bool DragDropCommon.TryHookDraggableObject()`<br>
-when DragDrop is in "Hooking object" state, this will try to hook up any suitable object under the mouse cursor, depending on which types are enabled using `DragDropCommon.ModeEnabled[]`.
-
-### What is next?
-
-In a most trivial case all you need to do is to configure DragDropCommon's options and enable wanted modes. After that the player will be able to move objects around freely in your game. You may enable and disable the dragging and change modes when the player enters and leaves the room, or any time really. (See the [Quick Example](Drag-&-Drop-module#quick-example) again.)
-
-However, usually it's not enough. You might want to know which objects are dragged and where are they dropped, and for that simply tracking object's location may not be enough; you might also want to detect some events.
-
-Often there are other conditions or restrictions that you want to apply. Like, allow to drag only certain objects, or allow to drop objects only in particular locations.
-
-This is where you have to go deeper and learn how to use the base DragDrop module.
-
-
 ## Using DragDrop
 
-Like was said earlier, DragDrop module itself provides an abstract functionality, where it only tests for the player input's and tells you what should happen each moment in time, while it is up to you to handle such events correspondingly: provide description of a draggable object under the cursor, update the object's position as it is being dragged around, and so on.
+Like was said earlier, DragDrop module itself provides an abstract functionality, where it only tests for the player's input, keeps the record of current situation, and tells you what should happen each moment in time, while it is up to you to handle such events correspondingly: provide description of a draggable object under the cursor, update the real object's position as it is being dragged around, and so on.
+
+Follow this link to see the full list of the module's properties and functions:
+(DragDrop functions and properties)[DragDrop-module-API#dragdrop-functions-and-properties]
 
 DragDrop works in two modes: automatic and manual, where the automatic mode means that it listens to player's input itself, and in the manual mode you may send input commands to DragDrop as you see fit. These modes may also be mixed, where one part is done automatically and another is controlled by you. This is explained in more detail below.
 
@@ -311,122 +206,113 @@ At this point you may begin to guess, that in the manual mode DragDrop does not 
 
 The only *real* thing in DragDrop currently is *mouse position*, but it's likely to be changed in a future version, to allow to have an abstract cursor position too.
 
-Above was the introduction to the DragDrop automation and manual control. Below is the full list of the module's properties and functions.
+This was the introduction to the DragDrop automation and manual control. Follow this link to see the full list of the module's properties and functions:
+(DragDrop functions and properties)[DragDrop-module-API#dragdrop-functions-and-properties]
 
-### Setting up
 
-This is how you configure the module up.
+## Using DragDropCommon
 
-`static bool DragDrop.Enabled`<br>
-enables or disables DragDrop work, without cancelling any other settings. Disabling this in the middle of the dragging action will reset it at the following game update.
+While **DragDrop** automates player input and basic drag events, **DragDropCommon** automates the real AGS objects handling.
 
-`static eKeyCode DragDrop.DefaultHookKey`<br>
-gets/sets default hook key, that is a key which must be pressed to drag an object, and released to drop it. Set `DragDrop.DefaultHookKey = 0;` if you don't want to use a strictly defined key, but in that case you will have to call `DragDrop.HookKeyDown` yourself.
+**DragDropCommon** module is meant for easier dragging of the built-in AGS object types, such as Characters, Room Objects, GUIs and GUI controls, and Inventory Items. Internally this module uses DragDrop module, so you'll have to install one into your game as well. (Please, remember that DragDrop module has to be positioned above DragDropCommon in the list of scripts, otherwise your game won't compile properly.)
 
-`static MouseButton DragDrop.DefaultHookMouseButton`<br>
-gets/sets default hook mouse button, that is a button which must be pressed to drag an object, and released to drop it. Set `DragDrop.DefaultHookMouseButton = 0;` if you don't want to use a strictly defined mouse button, but in that case you will have to call `DragDrop.HookKeyDown` yourself.
+Follow this link to see the full list of the module's properties and functions:
+(DragDropCommon functions and properties)[DragDropCommon-module-API#dragdropcommon-functions-and-properties]
 
-`static bool DragDrop.AutoTrackHookKey`<br>
-gets/sets whether the module should automatically track hook key/button's state (pressed, released). When disabled, you should call `DragDrop.HookKeyDown` and `DragDrop.HookKeyUp` yourself.
+Configuring DragDropCommon is rather simple: you tell it which object types to hook up automatically, and set up few more hooking and dragging options.
 
-`static int DragDrop.DragMinDistance`<br>
-gets/sets minimal number of pixels the mouse should move before it is considered to be dragging.
+First is done using `DragDropCommon.ModeEnabled[]` array property. In this array the index is `enum DragDropCommonMode`, which can be one of the following:
 
-`static int DragDrop.DragMinTime`<br>
-gets/sets minimal time (in milliseconds) the hook key should be pressed down before it is considered to be dragging.
+* eDragDropCharacter
+* eDragDropGUI
+* eDragDropGUIControl
+* eDragDropRoomObject
+* eDragDropInvItem
 
-`static DragDropUnhookAction DragDrop.DefaultUnhookAction`<br>
-gets/sets the default action that should be performed when the hook key is released. These actions are described by a `enum DragDropUnhookAction`:
+For example: `DragDropCommon.ModeEnabled[eDragDropCharacter] = true;` enables automatic hookup of Characters, `DragDropCommon.ModeEnabled[eDragDropRoomObject] = true;` enables hooking of Room Objects, and so on. Technically, enabling a wanted mode is enough, but there are also few things you may want to set.
 
-Action | Description
---- | ---
-eDDUnhookDrop | Drop the dragged object at the last cursor position.
-eDDUnhookRevert | Revert the dragged object to its original position.
+`DragDropCommon.DragMove` is the most interesting one. It determines whether an object is dragged on its own, or the module creates a graphical representation of an object to drag around, while object itself stays in place until the drag finishes. The available values are:
 
-this action may be overriden by calling Drop() or Revert().
-  
-### Event signals
+* eDDCmnMoveSelf - drag an actual object;
+* eDDCmnMoveGhostOverlay - create an overlay with a copy of an object's sprite;
+* eDDCmnMoveGhostGUI - use a GUI, where the copy of an object's sprite will be placed as a BackgroundGraphic.
 
-Following attributes work as event "signals", which you may test in repeatedly_execute or repeatedly_execute_always:
+"MoveSelf" mode works with everything except Inventory Items, because items themselves do not have a real position on screen, they are only drawn inside InventoryWindow.
 
-`static readonly bool DragDrop.EvtWantObject`<br>
-gets if the hook key was pushed down and the module is looking for a draggable object under the cursor. This is when the user should supply module with the draggable object.
+"GhostOverlay" mode only works with Characters and Room Objects at the moment, because of AGS engine's limitation where overlays are always drawn behind the GUI. When using this mode you may change the overlay's transparency with `DragDropCommon.GhostTransparency`.
 
-`static readonly bool DragDrop.EvtObjectHooked`<br>
-gets if the draggable object was just hooked. This is when the user may take some action right before the object will be actually dragged around.
+"GhostGUI" mode works with everything, and is the only way to drag Inventory Items. You *must* provide a GUI though, by setting `DragDropCommon.GhostGUI`. GhostGUI also uses `GhostTransparency` property.
 
-`static readonly bool DragDrop.EvtDragStarted`<br>
-gets if the drag just started. This event takes place if the object was kept hooked until the drag conditions were met (minimal drag time and/or distance).
+In addition there are properties `DragDropCommon.PixelPerfect` and `DragDropCommon.TestClickable`. First tells that when hooking up an object the click detection should be done using pixel perfect test (works only with Characters and Objects at the moment). Second tells to only hook up Clickable objects if enabled.
 
-`static readonly bool DragDrop.EvtWantDrop`<br>
-gets if the drag was just released. The event takes place just a tick before the object is actually dropped on a new place, letting user to change drop coordinates by calling `DropAt` or revert the drag with `Revert`.
+Setup example:
 
-`static readonly bool DragDrop.EvtDropped`<br>
-gets if the object was just dropped on a new position (or reverted). At this point the module still has the saved object's description, drag parameters and last object's coordinates.
+    function game_start() {
+        // we must enable DragDrop, because DragDropCommon depends on it
+        DragDrop.Enabled = true;
+        DragDrop.DefaultHookMouseButton = eMouseLeft;
+        DragDropCommon.ModeEnabled[eDragDropRoomObject] = true; // drag room objects
+        DragDropCommon.DragMove = eDDCmnMoveGhostOverlay; // drag using sprite's copy on overlay
+        DragDropCommon.PixelPerfect = true; // do pixel perfect click detection
+        DragDropCommon.TestClickable = true; // drag only if object's Clickable property is true
+    }
 
-`static readonly bool DragDrop.EvtCancelled`<br>
-gets if the object was unhooked before the drag even commenced.
-  
-### State control
+That is pretty much enough to begin dragging room objects around. However, usually it's not enough for a practical case. You might want to know which objects are dragged and where are they dropped, you might also want to detect some events, and so forth. For that you may use similar techniques as with DragDrop. As DragDropCommon is based on DragDrop, all the events, and ways to override an automatic behavior also apply here. The main difference is that DragDropCommon track the hooked AGS object reference and updates its position for you, so you don't have to bother with that.
 
-Following attributes and functions tell and control the dragging state:
+For example, if you want to control if the place is suitable for dropping an object (similar to one of the examples in DragDrop's description above), following script would suffice:
 
-`static readonly bool DragDrop.IsIdle`<br>
-gets if the module is currently waiting for action.
+    function repeatedly_execute_always() {
+        if (DragDrop.EvtWantDrop) {
+            // Let's make it drop normally only on the walkable area, and revert otherwise.
+            if (GetWalkableAreaAt(DragDrop.ObjectX, DragDrop.ObjectY) > 0) {
+                DragDrop.Drop(); // let it drop on the new place
+            } else {
+                DragDrop.Revert(); // return it back to the old place
+            }
+        }
+    }
 
-`static readonly bool DragDrop.HasObjectHooked`<br>
-gets if the module has an object hooked (before dragging, during dragging or at the drop state).
+If you would like to do a manual hookup for any reason, DragDropCommon provides a set of functions called `TryHookCharacter`, `TryHookRoomObject` and so on, besides simplifying the code a little, they also handle `PixelPerfect` and `TestClickable` settings automatically.
 
-`static readonly bool DragDrop.IsDragging`<br>
-gets if the object is currently being dragged.
+Suppose this example: we want to drag Characters with left mouse button and Room Objects with right mouse button.
 
-`static readonly int DragDrop.CurrentKey`<br>
-gets the key used to hook the current object. May be an imaginary key code. Returns 0 if no object was hooked.
+First of all, we need to have `DragDrop.AutoTrackHookKey = false;` when setting things up, and then *don't enable* any DragDropCommon modes at all:
 
-`static readonly MouseButton DragDrop.CurrentMouseButton`<br>
-gets the mouse button used to hook the current object. May be an imaginary mouse button. Returns 0 if no object was hooked.
+    function game_start() {
+        // we must enable DragDrop, because DragDropCommon depends on it
+        DragDrop.Enabled = true;
+        DragDrop.AutoTrackHookKey = false;
+        DragDropCommon.DragMove = eDDCmnMoveGhostOverlay; // drag using sprite's copy on overlay
+        DragDropCommon.PixelPerfect = true; // do pixel perfect click detection
+        DragDropCommon.TestClickable = true; // drag only if object's Clickable property is true
+    }
 
-`static readonly int DragDrop.CurrentMode`<br>
-gets the user-defined drag mode, as set by `HookObject` call. Returns 0 if no object was hooked.
+Then add new code to `repeatedly_execute_always`:
 
-`static readonly int DragDrop.ObjectTag;`<br>
-gets the user-defined integer tag, as set by `HookObject` call. Returns 0 if no object was hooked.
+    function repeatedly_execute_always() {
+        if (DragDrop.IsIdle) {
+            // Trigger hook on both left and right mouse buttons
+            if (Mouse.IsButtonDown(eMouseLeft)) {
+                DragDrop.HookKeyDown(0, eMouseLeft);
+            } else if (Mouse.IsButtonDown(eMouseRight)) {
+                DragDrop.HookKeyDown(0, eMouseRight);
+            }
+        } else if (DragDrop.EvtWantObject) {
+            // Now, we see which hook button was used this time,
+            // and try hook certain object type depending on it
+            if (DragDrop.CurrentMouseButton == eMouseLeft) {
+                DragDropCommon.TryHookCharacter();
+            } else if (DragDrop.CurrentMouseButton == eMouseRight) {
+                DragDropCommon.TryHookRoomObject();
+            }
+        }
+        
+        //
+        // All the previous code goes here
+        //
+    }
 
-`static readonly String DragDrop.ObjectSTag`<br>
-gets the user-defined String tag, as set by `HookObject` call. Returns 0 if no object was hooked.
+Finally, DragDropCommon keeps the current hooked object reference (properties `_Object`, `_Character` and so forth), so if you ever need to know which object is being dragged at the moment then you may just use one of these.
 
-`static readonly int DragDrop.DragStartX`<br>
-gets X coordinate of cursor position at which the hook key was pushed down.
-
-`static readonly int DragDrop.DragStartY`<br>
-gets Y coordinate of cursor position at which the hook key was pushed down.
-
-`static readonly int DragDrop.ObjectStartX`<br>
-gets X coordinate of initial object's position.
-
-`static readonly int DragDrop.ObjectStartY`<br>
-gets Y coordinate of initial object's position.
-
-`static readonly int DragDrop.ObjectX`<br>
-gets X coordinate of the current dragged object's position.
-
-`static readonly int DragDrop.ObjectY`<br>
-gets Y coordinate of the current dragged object's position.
-
-`static void DragDrop.HookKeyDown(optional int user_key, optional MouseButton mbtn)`<br>
-notifies a hook key push down. This does not have to be a real keycode, but in that case the module won't be able to automatically track its release.
-
-`static void DragDrop.HookKeyUp()`<br>
-notifies a hook key release. If an object was being dragged, it will be dropped. If an object was hooked up, but not dragged yet, drag will be cancelled.
-
-`static void DragDrop.HookObject(int user_mode, int obj_x, int obj_y, optional int tag, optional String stag)`<br>
-assigns a draggable object for the module. The module will save all parameters and provide them for reading back until drag ends or is cancelled. Starting object coordinates `obj_x` and `obj_y` will be used to calculate the relative distance between current cursor coordinates and the object, so that when the cursor moves the object's position will change accordingly.
-
-`static void DragDrop.Drop()`<br>
-immediately drops the object. Does nothing if no object was hooked up.
-
-`static void DragDrop.DropAt(int x, int y)`<br>
-immediately drops the object at the given coordinates. Does nothing if no object was hooked up.
-
-`static void DragDrop.Revert()`<br>
-immediately resets the object to the original position. Does nothing if no object was hooked up.
+This was the introduction to the DragDropCommon. Follow this link to see the full list of the module's properties and functions:
+(DragDropCommon functions and properties)[DragDropCommon-module-API#dragdropcommon-functions-and-properties]
