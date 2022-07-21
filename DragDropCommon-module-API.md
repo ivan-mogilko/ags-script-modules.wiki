@@ -1,5 +1,8 @@
 # DragDropCommon functions and properties
 
+See also:
+[DragDropCommon module overview](Drag-&-Drop-module#using-dragdropcommon)
+
 ### Setting up
 
 This is how you configure the module up.
