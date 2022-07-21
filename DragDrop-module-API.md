@@ -1,5 +1,8 @@
 # DragDrop functions and properties
 
+See also:
+[Drag & Drop module overview](Drag-&-Drop-module)
+
 ### Setting up
 
 This is how you configure the module up.
