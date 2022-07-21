@@ -11,6 +11,10 @@ When you need to just make normal ordinary game objects dragged around in your g
 
 **NOTE:** DragDropCommon module actually depends on DragDrop module, so you will have to add both to your game if you want to use DragDropCommon.
 
+See also:
+[DragDrop functions and properties](DragDrop-module-API)
+[DragDropCommon functions and properties](DragDropCommon-module-API)
+
 
 ## Quick example
 
@@ -72,7 +76,7 @@ After dropped | This is one extra game tick before returning to Idle mode, at th
 Like was said earlier, DragDrop module itself provides an abstract functionality, where it only tests for the player's input, keeps the record of current situation, and tells you what should happen each moment in time, while it is up to you to handle such events correspondingly: provide description of a draggable object under the cursor, update the real object's position as it is being dragged around, and so on.
 
 Follow this link to see the full list of the module's properties and functions:
-(DragDrop functions and properties)[DragDrop-module-API#dragdrop-functions-and-properties]
+[DragDrop functions and properties](DragDrop-module-API)
 
 DragDrop works in two modes: automatic and manual, where the automatic mode means that it listens to player's input itself, and in the manual mode you may send input commands to DragDrop as you see fit. These modes may also be mixed, where one part is done automatically and another is controlled by you. This is explained in more detail below.
 
@@ -207,7 +211,7 @@ At this point you may begin to guess, that in the manual mode DragDrop does not 
 The only *real* thing in DragDrop currently is *mouse position*, but it's likely to be changed in a future version, to allow to have an abstract cursor position too.
 
 This was the introduction to the DragDrop automation and manual control. Follow this link to see the full list of the module's properties and functions:
-(DragDrop functions and properties)[DragDrop-module-API#dragdrop-functions-and-properties]
+[DragDrop functions and properties](DragDrop-module-API)
 
 
 ## Using DragDropCommon
@@ -217,7 +221,7 @@ While **DragDrop** automates player input and basic drag events, **DragDropCommo
 **DragDropCommon** module is meant for easier dragging of the built-in AGS object types, such as Characters, Room Objects, GUIs and GUI controls, and Inventory Items. Internally this module uses DragDrop module, so you'll have to install one into your game as well. (Please, remember that DragDrop module has to be positioned above DragDropCommon in the list of scripts, otherwise your game won't compile properly.)
 
 Follow this link to see the full list of the module's properties and functions:
-(DragDropCommon functions and properties)[DragDropCommon-module-API#dragdropcommon-functions-and-properties]
+[DragDropCommon functions and properties](DragDropCommon-module-API)
 
 Configuring DragDropCommon is rather simple: you tell it which object types to hook up automatically, and set up few more hooking and dragging options.
 
@@ -315,4 +319,4 @@ Then add new code to `repeatedly_execute_always`:
 Finally, DragDropCommon keeps the current hooked object reference (properties `_Object`, `_Character` and so forth), so if you ever need to know which object is being dragged at the moment then you may just use one of these.
 
 This was the introduction to the DragDropCommon. Follow this link to see the full list of the module's properties and functions:
-(DragDropCommon functions and properties)[DragDropCommon-module-API#dragdropcommon-functions-and-properties]
+[DragDropCommon functions and properties](DragDropCommon-module-API)
