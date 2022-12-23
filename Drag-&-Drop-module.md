@@ -247,7 +247,9 @@ For example: `DragDropCommon.ModeEnabled[eDragDropCharacter] = true;` enables au
 
 "GhostOverlay" mode only works with Characters and Room Objects at the moment, because of AGS engine's limitation where overlays are always drawn behind the GUI. When using this mode you may change the overlay's transparency with `DragDropCommon.GhostTransparency`.
 
-"GhostGUI" mode works with everything, and is the only way to drag Inventory Items. You *must* provide a GUI though, by setting `DragDropCommon.GhostGUI`. GhostGUI also uses `GhostTransparency` property.
+"GhostGUI" mode works with Characters, Objects and Inventory Items, and is the only way to drag Inventory Items. You *must* provide a GUI though, by setting `DragDropCommon.GhostGUI`. GhostGUI also uses `GhostTransparency` property.
+
+**NOTE:** GUIs and GUI controls may only be dragged by themselves currently (eDDCmnMoveSelf). The reason is that at the time of making this module AGS did not provide any means to copy any GUI's view onto a sprite. While scripting GUI looks would be too much for this module.
 
 In addition there are properties `DragDropCommon.PixelPerfect` and `DragDropCommon.TestClickable`. First tells that when hooking up an object the click detection should be done using pixel perfect test (works only with Characters and Objects at the moment). Second tells to only hook up Clickable objects if enabled.
 
