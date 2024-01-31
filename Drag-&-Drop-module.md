@@ -245,11 +245,11 @@ For example: `DragDropCommon.ModeEnabled[eDragDropCharacter] = true;` enables au
 
 "MoveSelf" mode works with everything except Inventory Items, because items themselves do not have a real position on screen, they are only drawn inside InventoryWindow.
 
-"GhostOverlay" mode only works with Characters and Room Objects at the moment, because of AGS engine's limitation where overlays are always drawn behind the GUI. When using this mode you may change the overlay's transparency with `DragDropCommon.GhostTransparency`.
+"GhostOverlay" mode works with Characters, Room Objects and Inventory Items (in AGS 3.6.0 and higher). Please note that *prior to AGS 3.6.0* overlays were always drawn behind the GUI, which makes them not much useful for dragging inventory items in these *older versions*. When using this mode you may change the overlay's z-order and transparency with `DragDropCommon.GhostZOrder` (since AGS 3.6.0) and `DragDropCommon.GhostTransparency` respectively.
 
-"GhostGUI" mode works with Characters, Objects and Inventory Items, and is the only way to drag Inventory Items. You *must* provide a GUI though, by setting `DragDropCommon.GhostGUI`. GhostGUI also uses `GhostTransparency` property.
+"GhostGUI" mode works with Characters, Room Objects and Inventory Items. You *must* provide a GUI though, by setting `DragDropCommon.GhostGUI`. GhostGUI also uses `DragDropCommon.GhostZOrder` and `GhostTransparency` properties.
 
-**NOTE:** GUIs and GUI controls may only be dragged by themselves currently (eDDCmnMoveSelf). The reason is that at the time of making this module AGS did not provide any means to copy any GUI's view onto a sprite. While scripting GUI looks would be too much for this module.
+**NOTE:** GUIs and GUI controls may only be dragged by themselves currently (eDDCmnMoveSelf). The reason is that at the time of making this module AGS did not provide any means to copy a GUI's or control's view onto a sprite. Scripting GUI looks from scratch would be too much for this module.
 
 In addition there are properties `DragDropCommon.PixelPerfect` and `DragDropCommon.TestClickable`. First tells that when hooking up an object the click detection should be done using pixel perfect test (works only with Characters and Objects at the moment). Second tells to only hook up Clickable objects if enabled.
 
