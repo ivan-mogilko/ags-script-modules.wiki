@@ -34,11 +34,14 @@ gets/sets the *dragging representation* mode. These modes are described by a `en
 Mode | Description
 --- | ---
 eDDCmnMoveSelf | Drag actual object itself (position updates real-time); **NOTE:** cannot be used with inventory items.
-eDDCmnMoveGhostOverlay | Create and drag overlay with object's image, while object stays in place until drag ends; **NOTE:** currently only works for Characters and Room Objects.
-eDDCmnMoveGhostGUI | Drag GUI with object's image, you must provide the GUI yourself; **NOTE:** this is currently the only way to drag inventory items.
+eDDCmnMoveGhostOverlay | Create and drag overlay with object's image, while object stays in place until drag ends; **NOTE:** works for Characters, Room Objects and Inventory Items.
+eDDCmnMoveGhostGUI | Drag GUI with object's image, you must provide the GUI yourself; **NOTE:** works for Characters, Room Objects and Inventory Items.
 
 `static GUI* DragDropCommon.GhostGUI`<br>
 gets/sets the GUI for eDDCmnMoveGhostGUI mode. You *must* set this if you're using eDDCmnMoveGhostGUI mode, otherwise the module will crash with "null pointer" error.
+
+`static int DragDropCommon.GhostZOrder`<br>
+gets/sets the ZOrder of a "ghost overlay" or "ghost GUI" representation (default = 1000). **IMPORTANT:** only applies for overlays in AGS 3.6.0 and higher.
 
 `static bool DragDropCommon.GhostAlpha`<br>
 gets/sets whether the "ghost" representation should keep sprite's alpha channel (default = `true`).
@@ -70,6 +73,9 @@ returns the hooked object's width, or the width of its representation.
 
 `static readonly int DragDropCommon.ObjectHeight`<br>
 returns the hooked object's height, or the width of its representation.
+
+`static readonly int DragDropCommon.GhostOverlay`<br>
+returns the dragged object's representing Overlay, if the "ghost overlay" mode is used.
 
 `static readonly int DragDropCommon.UsedGhostGraphic`<br>
 returns the dragged object's representation graphic, if one of the "ghost" modes are used.
